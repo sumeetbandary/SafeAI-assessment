@@ -1,0 +1,11 @@
+{
+  "name": "ops-morning-page",
+  "version": "1.0.0",
+  "description": "Morning dashboard for 30 days of service usage data",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

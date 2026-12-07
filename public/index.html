@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning page – service health</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --mute:#667085; --line:#e4e7ec; --red:#c4321c; --redbg:#fdeceb; --amber:#b26b00; --green:#1f8a4c; --blue:#2b59c3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1080px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--mute); margin-bottom:16px; }
+  .banner { border:1px solid #f1b8b2; background:var(--redbg); border-radius:8px; padding:12px 14px; margin-bottom:16px; }
+  .banner.ok { border-color:#b9e0c8; background:#eef9f2; color:var(--green); }
+  .banner h2 { font-size:14px; margin:0 0 6px; color:var(--red); }
+  .banner li { margin:2px 0; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .tile .label { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .tile .value { font-size:28px; font-weight:650; margin:2px 0; }
+  .tile .note { color:var(--mute); font-size:12px; }
+  .up-bad { color:var(--red); } .down-good { color:var(--green); } .flat { color:var(--mute); }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+  .filters label { color:var(--mute); font-size:12px; }
+  input[type=date], input[type=search] { padding:5px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:3px 10px; cursor:pointer; font:inherit; }
+  .chip[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.link { background:none; border:0; color:var(--blue); cursor:pointer; font:inherit; padding:0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:8px 10px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:12px; color:var(--mute); font-weight:600; background:#fafbfc; }
+  tr:last-child td { border-bottom:0; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; background:var(--green); }
+  .dot.watch { background:#e0a100; } .dot.alert { background:var(--red); }
+  tr.alertrow td:first-child { font-weight:650; }
+  .gap { color:var(--amber); font-size:11px; display:block; text-align:left; }
+  svg.spark { vertical-align:middle; }
+  details { margin-top:18px; color:var(--mute); }
+  details table { margin-top:8px; font-size:12.5px; }
+  details td, details th { text-align:left; white-space:normal; }
+  .empty { padding:24px; text-align:center; color:var(--mute); background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  @media (max-width:640px){ .hide-sm{display:none} }
+</style>
+</head>
+<body>
+<main>
+  <h1>Service health</h1>
+  <div class="sub" id="range">Loading…</div>
+
+  <div id="banner"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="filters">
+    <div class="chips" id="chips" role="group" aria-label="Filter by service"></div>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <input type="search" id="q" placeholder="Search service…" aria-label="Search service">
+    <button class="link" id="reset">Reset</button>
+  </div>
+
+  <div id="table"></div>
+
+  <details id="dq"><summary id="dqsummary">Data quality</summary><div id="dqbody"></div></details>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
